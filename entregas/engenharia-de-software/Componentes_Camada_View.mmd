@@ -1,0 +1,110 @@
+flowchart TD
+  App["App (roteador por hash)"]
+
+  subgraph casca["Casca do site"]
+    Header["Header"]
+    Footer["Footer"]
+    WhatsAppButton["WhatsAppButton"]
+    AccessShortcuts["AccessShortcuts"]
+    MobileMenu["MobileMenu"]
+    AccessibilityPanel["AccessibilityPanel"]
+    Logo["Logo"]
+    FigureEight["FigureEight"]
+  end
+
+  subgraph paginas["Paginas (src/pages)"]
+    HomePage["HomePage"]
+    BookingPage["BookingPage (lazy)"]
+    MyAppointmentsPage["MyAppointmentsPage (lazy)"]
+    AdminPage["AdminPage (lazy)"]
+    AccessibilityPage["AccessibilityPage (lazy)"]
+    PrivacyPage["PrivacyPage (lazy)"]
+  end
+
+  subgraph inicial["Secoes da pagina inicial"]
+    Hero["Hero"]
+    Timeline["Timeline"]
+    About["About"]
+    Services["Services"]
+    Contact["Contact"]
+    FloorLane["FloorLane"]
+    DriftCar["DriftCar"]
+    Milestone["Milestone"]
+    RollingYear["RollingYear"]
+    WorkOrderForm["WorkOrderForm"]
+  end
+
+  subgraph agendar["Agendar servico"]
+    BookingWizard["BookingWizard"]
+    ServiceStep["ServiceStep"]
+    DateTimeStep["DateTimeStep"]
+    CustomerStep["CustomerStep"]
+    ReviewStep["ReviewStep"]
+    BookingStub["BookingStub (resumo)"]
+    BookingReceipt["BookingReceipt (comprovante)"]
+    PitLane["PitLane"]
+    DonutFinish["DonutFinish"]
+  end
+
+  subgraph cliente["Meus agendamentos"]
+    LookupForm["LookupForm"]
+    CustomerAppointmentCard["CustomerAppointmentCard"]
+    RatingForm["RatingForm"]
+  end
+
+  subgraph oficina["Painel da oficina"]
+    AdminLogin["AdminLogin"]
+    AdminAgenda["AdminAgenda"]
+    AgendaItem["AgendaItem"]
+  end
+
+  subgraph comum["Componentes compartilhados"]
+    PageHeader["PageHeader"]
+    Field["Field / FieldError"]
+    StepParts["StepHeading / StepNav"]
+    InlineConfirm["InlineConfirm"]
+    AppointmentFacts["AppointmentFacts"]
+    StatusBadge["StatusBadge"]
+    RatingStars["RatingStars"]
+    ParkedCar["ParkedCar"]
+    Reveal["Reveal / MaskedLine"]
+  end
+
+  subgraph dados["Dados da view"]
+    useAgenda["useAgenda (hook)"]
+    schedulingService["schedulingService (contrato)"]
+  end
+
+  App --> Header & Footer & WhatsAppButton & AccessShortcuts
+  App --> HomePage & BookingPage & MyAppointmentsPage & AdminPage & AccessibilityPage & PrivacyPage
+  Header --> Logo & MobileMenu & AccessibilityPanel
+  Footer --> FigureEight
+
+  HomePage --> Hero & Timeline & About & Services & Contact
+  Timeline --> FloorLane & DriftCar & Milestone
+  Milestone --> RollingYear
+  Contact --> WorkOrderForm
+  Hero & Timeline & About & Contact -.-> Reveal
+
+  BookingPage --> PageHeader & BookingWizard
+  BookingWizard --> PitLane & ServiceStep & DateTimeStep & CustomerStep & ReviewStep & BookingStub & BookingReceipt
+  ServiceStep & DateTimeStep & CustomerStep & ReviewStep --> StepParts
+  CustomerStep --> Field
+  BookingReceipt --> DonutFinish & AppointmentFacts & StatusBadge
+
+  MyAppointmentsPage --> PageHeader & ParkedCar & LookupForm & CustomerAppointmentCard
+  CustomerAppointmentCard --> AppointmentFacts & StatusBadge & RatingStars & RatingForm & InlineConfirm
+
+  AdminPage --> PageHeader & AdminLogin & AdminAgenda
+  AdminAgenda --> AgendaItem & ParkedCar & InlineConfirm & Field
+  AgendaItem --> AppointmentFacts & StatusBadge & RatingStars & InlineConfirm
+
+  AccessibilityPage --> PageHeader
+  PrivacyPage --> PageHeader
+
+  BookingWizard -.-> schedulingService
+  MyAppointmentsPage -.-> useAgenda
+  AdminAgenda -.-> useAgenda
+  CustomerAppointmentCard -.-> schedulingService
+  AgendaItem -.-> schedulingService
+  useAgenda --> schedulingService
