@@ -1,0 +1,39 @@
+flowchart TD
+  subgraph U["Usuario"]
+    I(("Inicio")) --> A1["Acessar a tela de login"]
+    A3["Informar e-mail e senha"] --> A4["Acionar Entrar"]
+  end
+  subgraph S["Sistema"]
+    A2["Exibir o formulario de login"]
+    D1{"Campos preenchidos?"}
+    M1["Exibir: Preencha o e-mail e a senha"]
+    A5["Buscar o usuario pelo e-mail"]
+    D2{"Usuario encontrado?"}
+    M2["Exibir: E-mail ou senha invalidos"]
+    D3{"Conta bloqueada?"}
+    M3["Exibir: Conta bloqueada. Tente mais tarde"]
+    A6["Conferir a senha (hash)"]
+    D4{"Senha correta?"}
+    A7["Registrar tentativa invalida"]
+    D5{"3a tentativa seguida?"}
+    A8["Bloquear a conta por 30 minutos"]
+    M4["Exibir: Conta bloqueada por 30 minutos"]
+    A9["Zerar as tentativas invalidas"]
+    A10["Criar a sessao do usuario"]
+    A11["Abrir a pagina inicial do usuario"]
+    F1(("Fim"))
+    F2(("Fim"))
+    F3(("Fim"))
+  end
+  A1 --> A2 --> A3
+  A4 --> D1
+  D1 -- "nao" --> M1 --> A3
+  D1 -- "sim" --> A5 --> D2
+  D2 -- "nao" --> M2 --> A3
+  D2 -- "sim" --> D3
+  D3 -- "sim" --> M3 --> F2
+  D3 -- "nao" --> A6 --> D4
+  D4 -- "sim" --> A9 --> A10 --> A11 --> F1
+  D4 -- "nao" --> A7 --> D5
+  D5 -- "nao" --> M2
+  D5 -- "sim" --> A8 --> M4 --> F3
